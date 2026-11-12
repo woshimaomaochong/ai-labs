@@ -16,6 +16,7 @@
 | [2026-10-31-tts-round2](2026-10-31-tts-round2) | 观众点名的两款开源配音，念长段全翻车；数字写成汉字真管用 | Audio8-TTS、BreezyVoice 加入对比；数字写法；Nemotron 听写当裁判 |
 | [2026-11-05-anatomy](2026-11-05-anatomy) | 2万星爆款AI画图技能实测：6万单词的说明书，比得过一句话吗？ | anatomy 技能 vs 不装 vs 只加一句话，画技术概念插图 |
 | [2026-11-10-usd-brep](2026-11-10-usd-brep) | AI + CAD 有没有搞头｜英伟达开源 CAD 内核实测 | Claude Sonnet 只用 numpy 自己拼网格 vs 调用 usd-brep 内核，5 道零件题 |
+| [2026-11-12-usd-brep-opus](2026-11-12-usd-brep-opus) | AI + CAD 有没有搞头 第二弹｜英伟达开源 CAD 内核实测 | Claude Opus 光着手 vs Sonnet 加 usd-brep 内核，8 道题（新增螺栓、弹簧、风扇叶轮），三通加测 Opus 加内核与 Fable |
 
 ## 说明
 
