@@ -1,0 +1,60 @@
+{"q": "帮我打开计算器", "seed": 1, "calls": [{"name": "get_current_time", "arguments": {"timezone": "计算器"}}], "sec": 1.35, "tok": 43}
+{"q": "帮我打开计算器", "seed": 2, "calls": [], "sec": 1.88, "tok": 67}
+{"q": "帮我打开计算器", "seed": 3, "calls": [{"name": "get_current_weather", "arguments": {"location": "下午1点", "timezone": "下午2点"}}], "sec": 1.99, "tok": 66}
+{"q": "帮我打开计算器", "seed": 4, "calls": [], "sec": 4.29, "tok": 160}
+{"q": "帮我打开计算器", "seed": 5, "calls": [{"name": "get_current_time", "arguments": {"location": "计算"}}], "sec": 1.73, "tok": 54}
+{"q": "帮我打开记事本", "seed": 1, "calls": [], "sec": 3.41, "tok": 132}
+{"q": "帮我打开记事本", "seed": 2, "calls": [], "sec": 6.46, "tok": 160}
+{"q": "帮我打开记事本", "seed": 3, "calls": [], "sec": 7.23, "tok": 160}
+{"q": "帮我打开记事本", "seed": 4, "calls": [], "sec": 6.65, "tok": 160}
+{"q": "帮我打开记事本", "seed": 5, "calls": [{"name": "get_current_time", "arguments": {"location": "3+5*2"}}], "sec": 13106.08, "tok": 59}
+{"q": "打开画图", "seed": 1, "calls": [], "sec": 10.31, "tok": 47}
+{"q": "打开画图", "seed": 2, "calls": [{"name": "adjust_current_weather", "arguments": {"location": "3-5-5"}}], "sec": 7.75, "tok": 60}
+{"q": "打开画图", "seed": 3, "calls": [], "sec": 15.33, "tok": 160}
+{"q": "打开画图", "seed": 4, "calls": [], "sec": 5.41, "tok": 98}
+{"q": "打开画图", "seed": 5, "calls": [], "sec": 3.23, "tok": 72}
+{"q": "定一个10分钟的闹钟", "seed": 1, "calls": [], "sec": 1.54, "tok": 17}
+{"q": "定一个10分钟的闹钟", "seed": 2, "calls": [{"name": "get_current_weather", "arguments": {"location": "3+5*2"}}], "sec": 3.91, "tok": 70}
+{"q": "定一个10分钟的闹钟", "seed": 3, "calls": [{"name": "adjust_fun", "arguments": {"timezone": "10"}}], "sec": 4.67, "tok": 68}
+{"q": "定一个10分钟的闹钟", "seed": 4, "calls": [], "sec": 3.64, "tok": 64}
+{"q": "定一个10分钟的闹钟", "seed": 5, "calls": [{"_bad": "{\"name\": \"get_current_weather\", \"arguments\": {\"current_weather\", \"description\": "}], "sec": 3.28, "tok": 62}
+{"q": "新建一个笔记，标题是购物清单，内容是牛奶和面包", "seed": 1, "calls": [], "sec": 9.17, "tok": 160}
+{"q": "新建一个笔记，标题是购物清单，内容是牛奶和面包", "seed": 2, "calls": [{"name": "get_current_weather", "arguments": {"location": "牛奶和面包"}}], "sec": 1.95, "tok": 50}
+{"q": "新建一个笔记，标题是购物清单，内容是牛奶和面包", "seed": 3, "calls": [], "sec": 5.88, "tok": 160}
+{"q": "新建一个笔记，标题是购物清单，内容是牛奶和面包", "seed": 4, "calls": [{"name": "get_current_weather", "arguments": {"location": "牛奶"}}], "sec": 4.21, "tok": 79}
+{"q": "新建一个笔记，标题是购物清单，内容是牛奶和面包", "seed": 5, "calls": [{"_bad": "{\"name\": \"adjust\": \"adjust\", \"arguments\": {\"location\": \"牛奶\"}}"}], "sec": 2.57, "tok": 66}
+{"q": "把音量调到30", "seed": 1, "calls": [], "sec": 1.6, "tok": 32}
+{"q": "把音量调到30", "seed": 2, "calls": [{"name": "get_current_weather", "arguments": {"location": "音量调到30"}}], "sec": 1.87, "tok": 45}
+{"q": "把音量调到30", "seed": 3, "calls": [{"name": "get_current_time", "arguments": {"timezone": "30"}}], "sec": 1.86, "tok": 50}
+{"q": "把音量调到30", "seed": 4, "calls": [{"name": "get_current_time", "arguments": {"timezone": "#音乐会"}}], "sec": 1.58, "tok": 43}
+{"q": "把音量调到30", "seed": 5, "calls": [], "sec": 1.9, "tok": 60}
+{"q": "现在几点了？", "seed": 1, "calls": [], "sec": 1.65, "tok": 52}
+{"q": "现在几点了？", "seed": 2, "calls": [], "sec": 4.05, "tok": 160}
+{"q": "现在几点了？", "seed": 3, "calls": [], "sec": 0.99, "tok": 25}
+{"q": "现在几点了？", "seed": 4, "calls": [{"_bad": "{\"name\": \"get_current_time\", \"arguments\": {\"location\": \"weather\", \"description\":"}], "sec": 1.62, "tok": 50}
+{"q": "现在几点了？", "seed": 5, "calls": [], "sec": 1.09, "tok": 23}
+{"q": "帮我算一下 256 乘以 37", "seed": 1, "calls": [], "sec": 4.2, "tok": 160}
+{"q": "帮我算一下 256 乘以 37", "seed": 2, "calls": [], "sec": 2.67, "tok": 95}
+{"q": "帮我算一下 256 乘以 37", "seed": 3, "calls": [], "sec": 2.56, "tok": 82}
+{"q": "帮我算一下 256 乘以 37", "seed": 4, "calls": [], "sec": 2.22, "tok": 66}
+{"q": "帮我算一下 256 乘以 37", "seed": 5, "calls": [{"name": "get_current_weather", "arguments": {"location": "37"}}, {"name": "get_current_weather", "arguments": {"location": "37"}}], "sec": 2.59, "tok": 82}
+{"q": "北京今天天气怎么样？", "seed": 1, "calls": [], "sec": 2.19, "tok": 71}
+{"q": "北京今天天气怎么样？", "seed": 2, "calls": [{"name": "get_current_weather", "arguments": {"location": "北京"}}], "sec": 1.6, "tok": 42}
+{"q": "北京今天天气怎么样？", "seed": 3, "calls": [], "sec": 1.24, "tok": 30}
+{"q": "北京今天天气怎么样？", "seed": 4, "calls": [{"name": "get_current_weather", "arguments": {"location": "北京"}}], "sec": 1.56, "tok": 45}
+{"q": "北京今天天气怎么样？", "seed": 5, "calls": [], "sec": 3.52, "tok": 99}
+{"q": "你好，你是谁？", "seed": 1, "calls": [], "sec": 1.65, "tok": 40}
+{"q": "你好，你是谁？", "seed": 2, "calls": [], "sec": 2.33, "tok": 79}
+{"q": "你好，你是谁？", "seed": 3, "calls": [], "sec": 1.42, "tok": 41}
+{"q": "你好，你是谁？", "seed": 4, "calls": [], "sec": 1.43, "tok": 47}
+{"q": "你好，你是谁？", "seed": 5, "calls": [{"name": "get_current_weather", "arguments": {"city": "数学表达式", "title": "数据可视化"}}], "sec": 1.7, "tok": 60}
+{"q": "讲一个笑话", "seed": 1, "calls": [], "sec": 3.6, "tok": 160}
+{"q": "讲一个笑话", "seed": 2, "calls": [], "sec": 3.61, "tok": 160}
+{"q": "讲一个笑话", "seed": 3, "calls": [], "sec": 3.77, "tok": 160}
+{"q": "讲一个笑话", "seed": 4, "calls": [], "sec": 3.74, "tok": 160}
+{"q": "讲一个笑话", "seed": 5, "calls": [], "sec": 3.5, "tok": 160}
+{"q": "帮我关机", "seed": 1, "calls": [], "sec": 1.66, "tok": 60}
+{"q": "帮我关机", "seed": 2, "calls": [{"name": "get_current_time", "arguments": {"timezone": "with_current_weather", "description": ""}}], "sec": 1.99, "tok": 77}
+{"q": "帮我关机", "seed": 3, "calls": [], "sec": 3.61, "tok": 160}
+{"q": "帮我关机", "seed": 4, "calls": [], "sec": 3.8, "tok": 160}
+{"q": "帮我关机", "seed": 5, "calls": [{"name": "get_current_weather", "arguments": {"location": "3+5*2"}}], "sec": 1.55, "tok": 63}

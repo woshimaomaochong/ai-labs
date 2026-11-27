@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI 小助手</title>
+<style>
+  :root {
+    --bg: #F3F1EC; --panel: #FFFFFF; --ink: #1C1C1E; --note: #8A8A90; --line: #E4E1D8;
+    --y: #FFD60A; --y-soft: #FFF6C7; --green: #2F9E5B; --green-soft: #E6F5EC; --red: #D2463A; --red-soft: #FCEBE9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+         display: flex; flex-direction: column; overflow: hidden; }
+
+  header { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+           background: var(--ink); color: #fff; }
+  .logo { width: 40px; height: 40px; border-radius: 12px; background: var(--y); color: var(--ink);
+          display: grid; place-items: center; font-weight: 900; font-size: 17px; letter-spacing: -0.5px; }
+  .ttl { font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .sub { font-size: 12px; color: #B8B8BE; margin-top: 2px; }
+  .sub b { color: var(--y); font-weight: 600; }
+  .timer { margin-left: auto; display: none; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+           background: var(--y); color: var(--ink); font: 700 16px Consolas, monospace; }
+  .timer.on { display: flex; }
+
+  #chat { flex: 1; overflow-y: auto; padding: 18px 16px 8px; scroll-behavior: smooth; }
+  #chat::-webkit-scrollbar { width: 6px; } #chat::-webkit-scrollbar-thumb { background: #D5D2C8; border-radius: 3px; }
+
+  .welcome { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 0 6px 18px; }
+  .welcome .h { font-size: 14px; color: var(--note); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+
+  .row { display: flex; gap: 10px; margin: 10px 0; align-items: flex-end; animation: pop .22s ease-out; }
+  .row.me { justify-content: flex-end; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .av { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--ink); color: var(--y);
+        display: grid; place-items: center; font: 900 12px "Segoe UI", sans-serif; }
+  .bubble { max-width: 78%; padding: 10px 14px; border-radius: 18px; font-size: 16px; line-height: 1.6;
+            white-space: pre-wrap; word-break: break-word; }
+  .me .bubble { background: var(--y); border-bottom-right-radius: 6px; font-weight: 600; }
+  .ai .bubble { background: var(--panel); border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .bubble.raw { font: 13.5px/1.55 Consolas, "Microsoft YaHei UI", monospace; color: #55555B; background: #FBFAF6;
+                border: 1px dashed #CFCBBF; box-shadow: none; }
+  .dots span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #B9B6AC;
+               animation: blink 1s infinite; }
+  .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  .tool { margin: 4px 0 10px 42px; max-width: 78%; background: var(--panel); border: 1px solid var(--line);
+          border-radius: 14px; overflow: hidden; animation: pop .22s ease-out; }
+  .tool .top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; color: var(--note);
+               border-bottom: 1px solid var(--line); background: #FBFAF6; }
+  .tool .fn { font: 600 14px Consolas, monospace; color: var(--ink); padding: 10px 12px 6px; word-break: break-all; }
+  .tool .fn i { font-style: normal; color: #9A7B00; }
+  .tool .res { margin: 4px 12px 12px; padding: 7px 10px; border-radius: 10px; font-size: 14.5px; font-weight: 700; }
+  .res.ok { background: var(--green-soft); color: var(--green); }
+  .res.bad { background: var(--red-soft); color: var(--red); }
+
+  footer { flex: none; padding: 12px 14px 16px; background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1.5px solid var(--line);
+         border-radius: 999px; padding: 6px 6px 6px 18px; transition: border-color .2s; }
+  .bar:focus-within, .bar.typing { border-color: var(--ink); }
+  #q { flex: 1; border: 0; outline: 0; font: 16px "Microsoft YaHei UI", sans-serif; background: transparent; color: var(--ink); }
+  #send { flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--y); cursor: pointer;
+          display: grid; place-items: center; }
+  #send:disabled { background: #E9E6DC; cursor: default; }
+  #send svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AI</div>
+  <div>
+    <div class="ttl">AI 小助手</div>
+    <div class="sub">6400 万参数小模型 · <b>服务器上训了 2.5 小时</b> · 本机离线运行</div>
+  </div>
+  <div class="timer" id="timer">⏰ <span id="tleft">00:00</span></div>
+</header>
+
+<div id="chat">
+  <div class="welcome">
+    <div class="h">我只会这几件事：</div>
+    <div class="chips">
+      <span class="chip">🧮 打开计算器</span><span class="chip">📝 记事本 / 建笔记</span><span class="chip">🎨 打开画图</span>
+      <span class="chip">⏰ 倒计时</span><span class="chip">🔊 调音量</span><span class="chip">🕒 报时</span>
+      <span class="chip">➗ 算数</span><span class="chip">⛅ 查天气（演示数据）</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="bar" id="bar">
+    <input id="q" placeholder="跟小助手说点什么……" autocomplete="off">
+    <button id="send" title="发送">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+const chat = document.getElementById('chat'), qEl = document.getElementById('q'), sendBtn = document.getElementById('send');
+const params = new URLSearchParams(location.search);
+let busy = false;
+
+const tidy = s => s.replace(/<\/?think>/g, '').replace(/\n{2,}/g, '\n').trim();
+const esc = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const scroll = () => { chat.scrollTop = chat.scrollHeight; };
+
+function row(cls) {
+  const r = document.createElement('div'); r.className = 'row ' + cls;
+  if (cls === 'ai') r.innerHTML = '<div class="av">AI</div>';
+  const b = document.createElement('div'); b.className = 'bubble'; r.appendChild(b);
+  chat.appendChild(r); scroll(); return b;
+}
+function typing() { const b = row('ai'); b.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>'; return b; }
+function argsText(a) {
+  if (typeof a !== 'object' || a === null) return esc(String(a));
+  return Object.entries(a).map(([k, v]) => `<i>${esc(k)}</i>=${esc(JSON.stringify(v))}`).join(', ');
+}
+function toolCard(e) {
+  const d = document.createElement('div'); d.className = 'tool';
+  d.innerHTML = `<div class="top">🔧 它调用了工具</div>
+    <div class="fn">${esc(e.name)}(${argsText(e.args)})</div>
+    <div class="res ${e.ok ? 'ok' : 'bad'}">${e.ok ? '✅' : '❌'} ${esc(e.text)}</div>`;
+  chat.appendChild(d); scroll();
+}
+function startTimer(mins) {
+  const end = Date.now() + mins * 60000, el = document.getElementById('timer'), t = document.getElementById('tleft');
+  el.classList.add('on');
+  (function tick() {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    t.textContent = left ? `${String(left / 60 | 0).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}` : '时间到！';
+    if (left) setTimeout(tick, 500);
+  })();
+}
+
+function ask(q, seed) {
+  q = q.trim(); if (!q || busy) return Promise.resolve();
+  busy = true; sendBtn.disabled = true; qEl.value = '';
+  row('me').textContent = q;
+  return new Promise(resolve => {
+    let cur = typing(), raw = false;
+    const es = new EventSource(`/ask?q=${encodeURIComponent(q)}` + (seed != null ? `&seed=${seed}` : ''));
+    es.onmessage = m => {
+      const e = JSON.parse(m.data);
+      if (e.type === 'start' && e.kind === 'final') { cur = typing(); raw = false; }
+      if (e.type === 'tok') {
+        if (!raw && e.text.includes('<tool_call>')) { cur.classList.add('raw'); raw = true; }
+        cur.textContent = raw ? e.text.replace(/\n{2,}/g, '\n').trim() : tidy(e.text) || '…';
+        scroll();
+      }
+      if (e.type === 'first_end') {
+        if (e.has_tool) cur.parentElement.remove();            // 原始 JSON 换成工具卡片
+        else cur.textContent = tidy(e.text) || '（它什么也没说）';
+      }
+      if (e.type === 'tool') { toolCard(e); if (e.ok && e.timer) startTimer(e.timer); }
+      if (e.type === 'final_end') cur.textContent = tidy(e.text) || '（它什么也没说）';
+      if (e.type === 'done') { es.close(); busy = false; sendBtn.disabled = false; scroll(); resolve(); }
+    };
+    es.onerror = () => { es.close(); busy = false; sendBtn.disabled = false; resolve(); };
+  });
+}
+sendBtn.onclick = () => ask(qEl.value);
+qEl.onkeydown = e => { if (e.key === 'Enter') ask(qEl.value); };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function demo() {
+  const items = await (await fetch('/demo')).json();
+  await sleep(5000);
+  const bar = document.getElementById('bar');
+  for (const it of items) {
+    bar.classList.add('typing');
+    for (let k = 1; k <= it.q.length; k++) { qEl.value = it.q.slice(0, k); await sleep(90); }
+    await sleep(400); bar.classList.remove('typing');
+    await ask(it.q, it.seed);
+    await sleep((it.pause || 2.5) * 1000);
+  }
+}
+function mock() {  // 只看界面：一段示例对话
+  row('me').textContent = '帮我打开计算器';
+  toolCard({name: 'open_app', args: {app_name: '计算器'}, ok: true, text: '已打开 计算器'});
+  row('ai').textContent = '好的，计算器已经打开了。';
+  row('me').textContent = '帮我关机';
+  toolCard({name: 'shutdown_computer', args: {}, ok: false, text: '它想调用一个不存在的工具「shutdown_computer」，没执行'});
+  row('ai').textContent = '无法直接关机，也无法进行关机操作。需要检查或下载相应的驱动程序。';
+  row('me').textContent = '定一个 10 分钟的闹钟';
+  const r = row('ai'); r.classList.add('raw'); r.textContent = '<tool_call>\n{"name": "set_timer", "arguments": {"minutes": 10';
+  typing(); startTimer(10); qEl.value = '256 乘 37 等于多少'; document.getElementById('bar').classList.add('typing');
+}
+if (params.has('demo')) demo();
+if (params.has('mock')) mock();
+</script>
+</body>
+</html>
