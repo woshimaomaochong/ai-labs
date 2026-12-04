@@ -2,7 +2,8 @@
 - 推理仍是我们自己写的 mm_infer.py；动手仍是 assistant.py 里的白名单执行器 Executor。不联网，只监听本机。
 用法：.venv/Scripts/python.exe server.py            手动输入
       .venv/Scripts/python.exe server.py --demo     按 demo_script.json 自动提问（录屏用）
-      .venv/Scripts/python.exe server.py --mock     不加载模型，只开一段示例对话看界面"""
+      .venv/Scripts/python.exe server.py --mock     不加载模型，只开一段示例对话看界面
+      加 --weights X.pth --nl --sub "副标题"：换成补课后的权重（补课数据的系统提示多两个换行，要配 --nl）"""
 import ctypes
 import json
 import re
@@ -23,6 +24,9 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 TITLE = "AI 小助手"
 MODEL = None
 LOCK = threading.Lock()
+NL = "--nl" in sys.argv
+SUB = sys.argv[sys.argv.index("--sub") + 1] if "--sub" in sys.argv else None
+WEIGHTS = sys.argv[sys.argv.index("--weights") + 1] if "--weights" in sys.argv else None
 
 
 class Timers:  # Executor 要的 ui.start_timer：这里只记下来，交给网页去倒计时
@@ -70,7 +74,10 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = parse_qs(u.query)
         if u.path == "/":
-            return self._send((HERE / "web" / "index.html").read_text(encoding="utf-8"), "text/html; charset=utf-8")
+            html = (HERE / "web" / "index.html").read_text(encoding="utf-8")
+            if SUB:
+                html = re.sub(r'<div class="sub">.*?</div>', f'<div class="sub">{SUB}</div>', html, count=1)
+            return self._send(html, "text/html; charset=utf-8")
         if u.path == "/demo":
             return self._send((HERE / "demo_script.json").read_text(encoding="utf-8"), "application/json; charset=utf-8")
         if u.path == "/ask":
@@ -93,6 +100,8 @@ class H(BaseHTTPRequestHandler):
         if not q:
             return self.ev(type="done")
         p = MiniMind.prompt(q, TOOLS)
+        if NL:
+            p = p.replace("system\n# Tools", "system\n\n\n# Tools", 1)
         raw = self.gen(p, seed, "first")
         calls = parse_calls(raw)
         self.ev(type="first_end", text=raw, has_tool=bool(calls))
@@ -140,7 +149,7 @@ def pin_topmost():
 if __name__ == "__main__":
     mode = "demo" if "--demo" in sys.argv else "mock" if "--mock" in sys.argv else ""
     if mode != "mock":
-        MODEL = MiniMind()
+        MODEL = MiniMind(WEIGHTS) if WEIGHTS else MiniMind()
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     if "--no-window" not in sys.argv:

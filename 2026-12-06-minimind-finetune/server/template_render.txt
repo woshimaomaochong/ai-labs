@@ -1,0 +1,45 @@
+<|im_start|>system
+
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "open_app", "description": "打开电脑上的应用程序", "parameters": {"type": "object", "properties": {"app_name": {"type": "string", "description": "应用名称，如 计算器、记事本、画图"}}, "required": ["app_name"]}}}
+{"type": "function", "function": {"name": "set_timer", "description": "设置一个倒计时提醒", "parameters": {"type": "object", "properties": {"minutes": {"type": "integer", "description": "多少分钟后提醒"}}, "required": ["minutes"]}}}
+{"type": "function", "function": {"name": "create_note", "description": "新建一条笔记", "parameters": {"type": "object", "properties": {"title": {"type": "string", "description": "笔记标题"}, "content": {"type": "string", "description": "笔记内容"}}, "required": ["title", "content"]}}}
+{"type": "function", "function": {"name": "adjust_volume", "description": "调整电脑音量", "parameters": {"type": "object", "properties": {"level": {"type": "integer", "description": "音量，0 到 100"}}, "required": ["level"]}}}
+{"type": "function", "function": {"name": "get_current_time", "description": "获取当前日期和时间", "parameters": {"type": "object", "properties": {"timezone": {"type": "string", "description": "时区，默认 Asia/Shanghai"}}, "required": []}}}
+{"type": "function", "function": {"name": "calculate_math", "description": "计算数学表达式的结果", "parameters": {"type": "object", "properties": {"expression": {"type": "string", "description": "数学表达式，如 3+5*2"}}, "required": ["expression"]}}}
+{"type": "function", "function": {"name": "get_current_weather", "description": "获取指定城市的当前天气", "parameters": {"type": "object", "properties": {"location": {"type": "string", "description": "城市名"}}, "required": ["location"]}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+打开记事本<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+{"name": "open_app", "arguments": {"app_name": "记事本"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"result": "已打开记事本"}
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+记事本已打开。<|im_end|>
+
+=====
+"<|im_start|>system\n\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"open_app\", \"description\": \"\u6253\u5f00\u7535\u8111\u4e0a\u7684\u5e94\u7528\u7a0b\u5e8f\", \"parameters\": {\"type\": \"object\", \"properties\": {\"app_name\": {\"type\": \"string\", \"description\": \"\u5e94\u7528\u540d\u79f0\uff0c\u5982 \u8ba1\u7b97\u5668\u3001\u8bb0\u4e8b\u672c\u3001\u753b\u56fe\"}}, \"required\": [\"app_name\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"set_timer\", \"description\": \"\u8bbe\u7f6e\u4e00\u4e2a\u5012\u8ba1\u65f6\u63d0\u9192\", \"parameters\": {\"type\": \"object\", \"properties\": {\"minutes\": {\"type\": \"integer\", \"description\": \"\u591a\u5c11\u5206\u949f\u540e\u63d0\u9192\"}}, \"required\": [\"minutes\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"create_note\", \"description\": \"\u65b0\u5efa\u4e00\u6761\u7b14\u8bb0\", \"parameters\": {\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\", \"description\": \"\u7b14\u8bb0\u6807\u9898\"}, \"content\": {\"type\": \"string\", \"description\": \"\u7b14\u8bb0\u5185\u5bb9\"}}, \"required\": [\"title\", \"content\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"adjust_volume\", \"description\": \"\u8c03\u6574\u7535\u8111\u97f3\u91cf\", \"parameters\": {\"type\": \"object\", \"properties\": {\"level\": {\"type\": \"integer\", \"description\": \"\u97f3\u91cf\uff0c0 \u5230 100\"}}, \"required\": [\"level\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"get_current_time\", \"description\": \"\u83b7\u53d6\u5f53\u524d\u65e5\u671f\u548c\u65f6\u95f4\", \"parameters\": {\"type\": \"object\", \"properties\": {\"timezone\": {\"type\": \"string\", \"description\": \"\u65f6\u533a\uff0c\u9ed8\u8ba4 Asia/Shanghai\"}}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"calculate_math\", \"description\": \"\u8ba1\u7b97\u6570\u5b66\u8868\u8fbe\u5f0f\u7684\u7ed3\u679c\", \"parameters\": {\"type\": \"object\", \"properties\": {\"expression\": {\"type\": \"string\", \"description\": \"\u6570\u5b66\u8868\u8fbe\u5f0f\uff0c\u5982 3+5*2\"}}, \"required\": [\"expression\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"get_current_weather\", \"description\": \"\u83b7\u53d6\u6307\u5b9a\u57ce\u5e02\u7684\u5f53\u524d\u5929\u6c14\", \"parameters\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"\u57ce\u5e02\u540d\"}}, \"required\": [\"location\"]}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\n\u6253\u5f00\u8bb0\u4e8b\u672c<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"app_name\": \"\u8bb0\u4e8b\u672c\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n{\"result\": \"\u5df2\u6253\u5f00\u8bb0\u4e8b\u672c\"}\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n\u8bb0\u4e8b\u672c\u5df2\u6253\u5f00\u3002<|im_end|>\n"

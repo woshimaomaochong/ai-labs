@@ -19,6 +19,7 @@
 | [2026-11-12-usd-brep-opus](2026-11-12-usd-brep-opus) | AI + CAD 有没有搞头 第二弹｜英伟达开源 CAD 内核实测 | Claude Opus 光着手 vs Sonnet 加 usd-brep 内核，8 道题（新增螺栓、弹簧、风扇叶轮），三通加测 Opus 加内核与 Fable |
 | [2026-11-27-minimind](2026-11-27-minimind) | 从零训一个AI当桌面助手：两个半小时不到一块钱电费，11个请求只做对1个 | minimind 64M 从零训练过程、调工具严格判定、自写推理的离线桌面小助手 |
 | [2026-11-29-kv-cache](2026-11-29-kv-cache) | DeepSeek「命中缓存」便宜50倍，到底缓存了什么？ | KV 缓存开关对比、照 DeepSeek 文档写的硬盘前缀缓存、命中 vs 重算计时 |
+| [2026-12-06-minimind-finetune](2026-12-06-minimind-finetune) | 常听说的大模型「微调」到底怎么调？给自己训的小AI喂1800道范文，11个请求从做对3个到全对 | 改提示词、输出护栏、LoRA 微调、整体微调四种办法对比；DeepSeek 出说法 + 程序拼范文；常识题有没有变差 |
 
 ## 说明
 
